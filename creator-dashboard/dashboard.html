@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creator dashboard</title>
+<style>
+@font-face{font-family:Board;src:url(fonts/board-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/text-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Text;src:url(fonts/text-600.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--board:#12392c;--line:#2d5a49;--tile:#0a1f18;--paint:#f3f1e4;--dim:#aac4b6;--mark:#f2c14b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--board);color:var(--paint);font:400 1rem/1.5 Text,system-ui,sans-serif;min-height:100vh}
+main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px)}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+h1,h2,.num,dd{font-family:Board,Impact,sans-serif;font-weight:600;line-height:1}
+header{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+#photo{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--tile)}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);overflow-wrap:anywhere}
+.who{flex:1 1 240px;min-width:0}
+.who a{color:var(--dim)}
+.btn{background:var(--mark);color:#1d1a0c;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:4px}
+.btn:hover{background:#ffd571}
+.main-score{margin-top:40px}
+.label{color:var(--dim)}
+.tiles{display:flex;gap:clamp(3px,.6vw,7px);margin:10px 0 8px;align-items:flex-end}
+.num{font-size:clamp(3.4rem,15vw,10.5rem);font-variant-numeric:tabular-nums}
+.num i{font-style:normal;background:var(--tile);border-radius:6px;padding:.1em .1em .08em;min-width:.58em;text-align:center;box-shadow:inset 0 -3px 0 #0006}
+.num i.sep{background:none;box-shadow:none;min-width:0;padding-inline:0}
+.num i.new{animation:drop .5s ease-out}
+@keyframes drop{from{transform:translateY(-35%);opacity:0}}
+dl{display:grid;grid-template-columns:repeat(2,1fr);border-block:2px solid var(--line);margin-top:32px}
+dl div{padding:20px 0}
+dl div+div{border-left:2px solid var(--line);padding-left:24px}
+dt{color:var(--dim)}
+dd{font-size:clamp(2rem,6vw,3.6rem);margin:6px 0 0;font-variant-numeric:tabular-nums}
+h2{font-size:1.9rem;margin:44px 0 16px}
+.main-score+dl+section{margin-bottom:56px}
+.posts{list-style:none;padding:0;display:grid;gap:24px 20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.posts a{text-decoration:none;display:block}
+.posts a:hover .t{text-decoration:underline}
+.posts img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px;background:var(--tile);display:block}
+.posts b{display:block;font:600 1.7rem/1 Board,sans-serif;margin:12px 0 4px}
+.t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.small{display:block;color:var(--dim);margin-top:4px}
+.ig{border:2px dashed var(--line);border-radius:6px;padding:20px}
+.insta img{aspect-ratio:4/5}
+.ig p{color:var(--dim);max-width:60ch}
+.status{margin-top:8px;color:var(--dim)}
+.status.bad{color:var(--mark)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.num i.new{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img id="photo" alt="" referrerpolicy="no-referrer" hidden>
+    <div class="who"><h1 id="name">Loading…</h1><a id="handle" target="_blank" rel="noopener"></a></div>
+    <a class="btn" id="contact" hidden>Work with me</a>
+  </header>
+  <div id="yt">
+    <section class="main-score">
+      <p class="label">YouTube subscribers</p>
+      <div class="num tiles" id="yt-score" role="img" aria-label="Loading"></div>
+      <p class="status" id="yt-status" role="status">Getting the latest numbers…</p>
+    </section>
+    <dl>
+      <div><dt>Total views</dt><dd id="yt-views">–</dd></div>
+      <div><dt>Videos</dt><dd id="yt-count">–</dd></div>
+    </dl>
+    <section id="yt-latest" hidden><h2>Latest videos</h2><ul class="posts" id="yt-posts"></ul></section>
+  </div>
+  <div id="ig">
+    <section class="main-score">
+      <p class="label">Instagram followers</p>
+      <div class="num tiles" id="ig-score" role="img" aria-label="Loading"></div>
+      <p class="status" id="ig-status" role="status">Getting the latest numbers…</p>
+    </section>
+    <dl>
+      <div><dt>Views, latest posts</dt><dd id="ig-views">–</dd></div>
+      <div><dt>Posts</dt><dd id="ig-count">–</dd></div>
+    </dl>
+    <section id="ig-latest" hidden><h2>Latest posts</h2><ul class="posts insta" id="ig-posts"></ul></section>
+  </div>
+  <section id="ig-off" hidden><h2>Instagram</h2><div class="ig"><p>Not connected yet. Followers and reel views will appear here once the creator links their account.</p></div></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const who = new URLSearchParams(location.search).get("c") || "";
+const full = new Intl.NumberFormat("en-IN");
+const num = (n) => (n == null ? "–" : full.format(n));
+const state = { yt: { url: "/api/stats" }, ig: { url: "/api/instagram" } };
+
+function score(box, text) {
+  const old = box.dataset.v || "";
+  if (text === old) return;
+  box.dataset.v = text;
+  box.setAttribute("aria-label", text);
+  box.replaceChildren(...[...text].map((ch, i) => {
+    const t = document.createElement("i");
+    t.textContent = ch;
+    if (ch === ",") t.className = "sep";
+    else if (old.length !== text.length || old[i] !== ch) t.className = "new";
+    return t;
+  }));
+}
+
+function card({ link, thumb, big, title, small }) {
+  const li = document.createElement("li"), a = document.createElement("a"), img = document.createElement("img"),
+    b = document.createElement("b"), t = document.createElement("span");
+  a.href = link; a.target = "_blank"; a.rel = "noopener";
+  img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer";
+  if (thumb) img.src = thumb;
+  b.textContent = big;
+  t.className = "t"; t.textContent = title;
+  a.append(img, b, t);
+  if (small) { const s = document.createElement("span"); s.className = "small"; s.textContent = small; a.append(s); }
+  li.append(a);
+  return li;
+}
+
+// The top of the page uses YouTube details when there are any, otherwise Instagram.
+function setTop(name, handle, link, photo, email) {
+  document.title = name + " – live numbers";
+  $("name").textContent = name;
+  $("handle").textContent = handle; $("handle").href = link;
+  if (photo) { $("photo").src = photo; $("photo").hidden = false; }
+  if (email) { $("contact").href = "mailto:" + email; $("contact").hidden = false; }
+}
+
+const draw = {
+  yt(d) {
+    setTop(d.name, d.handle, "https://www.youtube.com/" + d.handle, d.photo, d.email);
+    score($("yt-score"), d.subscribers == null ? "Hidden" : full.format(d.subscribers));
+    $("yt-views").textContent = num(d.views);
+    $("yt-count").textContent = num(d.videoCount);
+    $("yt-latest").hidden = !d.videos.length;
+    $("yt-posts").replaceChildren(...d.videos.map((v) => card({
+      link: "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id), thumb: v.thumb, title: v.title,
+      big: v.views == null ? "Views hidden" : full.format(v.views) + " views",
+    })));
+  },
+  ig(d) {
+    if (!state.yt.data?.connected) setTop(d.name, "@" + d.username, "https://www.instagram.com/" + d.username + "/", d.photo, d.email);
+    score($("ig-score"), num(d.followers));
+    const seen = d.posts.filter((p) => p.views != null);
+    $("ig-views").textContent = seen.length ? full.format(seen.reduce((a, p) => a + p.views, 0)) : "–";
+    $("ig-count").textContent = num(d.postCount);
+    $("ig-latest").hidden = !d.posts.length;
+    $("ig-posts").replaceChildren(...d.posts.map((p) => card({
+      link: p.link, thumb: p.thumb, title: p.caption || (p.reel ? "Reel" : "Post"),
+      big: p.views == null ? "Views not ready" : full.format(p.views) + " views",
+      small: [["reached", p.reach], ["likes", p.likes], ["comments", p.comments]].filter((x) => x[1] != null).map((x) => full.format(x[1]) + " " + x[0]).join(", "),
+    })));
+  },
+};
+
+function show(k, d) {
+  state[k].data = d;
+  $(k).hidden = !d.connected;
+  if (k === "ig") $("ig-off").hidden = d.connected;
+  if (d.connected) draw[k](d);
+}
+
+function age(k) {
+  const { data, failed } = state[k], el = $(k + "-status");
+  el.classList.toggle("bad", !!failed);
+  if (!data) { if (failed) el.textContent = failed; return; }
+  if (!data.connected) return;
+  const m = Math.max(0, Math.floor((Date.now() - new Date(data.updatedAt)) / 60000));
+  const ago = m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.floor(m / 60) + " hr ago" : Math.floor(m / 1440) + " days ago";
+  el.textContent = "Updated " + ago + (failed ? ". Showing the last saved numbers. " + failed : "");
+}
+
+async function load(k, retry = false) {
+  const s = state[k];
+  try {
+    const r = await fetch(s.url + "?c=" + encodeURIComponent(who), { cache: "no-store" });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    s.failed = "";
+    show(k, d);
+    try { localStorage.setItem(k + ":" + who, JSON.stringify(d)); } catch {}
+    // Old copy received? A fresh one is being fetched, so look again soon.
+    if (!retry && d.connected && Date.now() - new Date(d.updatedAt) > 15.5 * 60000) setTimeout(() => load(k, true), 5000);
+  } catch (e) {
+    s.failed = e.message || "Could not load the numbers.";
+  }
+  age(k);
+}
+
+async function loadAll() {
+  await load("yt"); // first, so the top of the page knows whose details to use
+  await load("ig");
+  if ($("name").textContent === "Loading…") $("name").textContent = "Numbers unavailable";
+}
+
+for (const k of ["yt", "ig"]) {
+  try { const s = JSON.parse(localStorage.getItem(k + ":" + who)); if (s) { show(k, s); age(k); } } catch {}
+}
+loadAll();
+setInterval(loadAll, 60000);
+</script>
+</body>
+</html>
