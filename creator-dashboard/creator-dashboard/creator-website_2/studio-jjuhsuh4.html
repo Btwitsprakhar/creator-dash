@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Private panel</title>
+<style>
+@font-face{font-family:Site;src:url(fonts/site.woff2) format("woff2");font-weight:400 700}
+:root{color-scheme:light;--ink:#14171d;--deep:#17407f;--line:#cfd5de;--soft:#4d5562}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f1f3f6;color:var(--ink);font:400 16px/1.5 Site,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;border:1px solid #9aa3b1;border-radius:6px;padding:10px 12px;background:#fff;min-height:44px}
+textarea{min-height:76px;resize:vertical}
+button{min-height:44px;border:1px solid #9aa3b1;background:#fff;border-radius:6px;padding:0 14px;cursor:pointer;font-weight:600}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.5;cursor:default}
+.main{background:var(--deep);border-color:var(--deep);color:#fff}
+:focus-visible{outline:3px solid #3f77ca;outline-offset:2px}
+label{display:block;font-size:14px;color:var(--soft)}label input,label textarea{margin-top:4px;font-size:16px;color:var(--ink)}
+#login{max-width:380px;margin:14vh auto 0;padding:28px;background:#fff;border-radius:10px;display:grid;gap:16px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:12px max(16px,calc((100vw - 960px)/2));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar h1{font-size:1.2rem;margin-right:auto}
+#say{font-size:15px;flex-basis:100%}#say:empty{display:none}.bad{color:#a1221a}.good{color:#17603a}
+main{max-width:960px;margin:24px auto 80px;padding:0 16px;display:grid;gap:20px}
+section{background:#fff;border-radius:10px;padding:clamp(16px,3vw,28px);display:grid;gap:18px}
+.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}h2{font-size:1.4rem}h3{font-size:1.05rem;margin-bottom:8px}
+.sw{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
+.sw input{appearance:none;width:50px;height:28px;min-height:0;border-radius:99px;background:#8b94a3;border:0;padding:0;margin:0;position:relative;flex:none;cursor:pointer}
+.sw input::before{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:#1d7a4a}.sw input:checked::before{left:25px}
+.row{display:grid;gap:10px;padding:12px 0;border-top:1px solid var(--line);align-items:end;grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+.row .wide{grid-column:1/-1}.row.post{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto}.row.talk{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.acts{display:flex;gap:6px}.acts button{padding:0 11px}
+.brand{grid-template-columns:120px minmax(0,1fr) auto auto}.logo{height:64px;border:1px dashed #9aa3b1;border-radius:6px;display:grid;place-items:center;font-size:13px;color:var(--soft)}.logo img{max-width:104px;max-height:52px}
+.show{grid-column:1/-1;max-width:330px}.show iframe{width:100%;height:430px;border:1px solid var(--line);border-radius:6px}.show img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;display:block}.hint{font-size:14px;color:var(--soft)}
+.note{background:#fff4d6;border-radius:8px;padding:12px 16px}
+@media(max-width:640px){.row,.row.post,.row.talk{grid-template-columns:minmax(0,1fr)}.brand{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<form id="login" hidden><h1>Private panel</h1><label>Password<input id="pw" type="password" autocomplete="current-password" required></label><button class="main" id="in">Log in</button><p id="why" class="bad" role="alert"></p></form>
+<div id="app" hidden>
+  <div class="bar"><h1>Private panel</h1><button type="button" id="site">Open website</button><button type="button" id="out">Log out</button><button type="button" class="main" id="save">Save</button><p id="say" role="status"></p></div>
+  <main id="forms"></main>
+</div>
+<script src="links.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+let C = null, dirty = false;
+const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
+const say = (t, cls = "") => { $("say").textContent = t; $("say").className = cls; };
+const changed = () => { dirty = true; say("You have unsaved changes."); };
+async function call(body) {
+  const r = await fetch("/api/panel", body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || "Something went wrong. Try again."), { status: r.status });
+  return d;
+}
+const field = (name, obj, key, o = {}) => {
+  const i = el(o.long ? "textarea" : "input", { value: obj[key] || "", placeholder: o.eg || "", maxLength: o.max || 400 });
+  i.oninput = () => { obj[key] = i.value; changed(); o.after?.(); };
+  return el("label", { className: o.wide ? "wide" : "" }, name, i);
+};
+const acts = (list, i, again) => {
+  const b = (t, name, fn, off) => { const x = el("button", { type: "button", textContent: t, disabled: !!off }); x.setAttribute("aria-label", name); x.onclick = () => { fn(); changed(); again(); }; return x; };
+  return el("div", { className: "acts" },
+    b("↑", "Move up", () => list.splice(i - 1, 0, list.splice(i, 1)[0]), i === 0),
+    b("↓", "Move down", () => list.splice(i + 1, 0, list.splice(i, 1)[0]), i === list.length - 1),
+    b("Remove", "Remove", () => list.splice(i, 1)));
+};
+function group(title, hint, list, fresh, add, row) {
+  const box = el("div"), draw = () => box.replaceChildren(...list.map((x, i) => row(x, i, draw)));
+  const b = el("button", { type: "button", textContent: add }); b.onclick = () => { list.push({ ...fresh }); changed(); draw(); };
+  draw();
+  return el("div", {}, el("h3", { textContent: title }), ...(hint ? [el("p", { className: "hint", textContent: hint })] : []), box, b);
+}
+const prices = (s) => group("Prices", "", s.prices, { name: "", price: "" }, "Add a price", (x, i, d) =>
+  el("div", { className: "row" }, field("What it is", x, "name"), field("Price", x, "price", { eg: "₹5,000" }), acts(s.prices, i, d)));
+const posts = (s, what) => group(what, "Paste the link. The picture appears by itself.", s.posts, { link: "", views: "" }, "Add a link", (x, i, d) => {
+  const view = el("div", { className: "show" });
+  let last = null, wait;
+  const look = () => {
+    if (x.link === last) return; last = x.link;
+    if (!x.link) return view.replaceChildren();
+    const p = window.readLink(x.link);
+    if (!p) return view.replaceChildren(el("p", { className: "bad", textContent: "This link can't be used. Open the post in a browser and copy the address, such as https://www.instagram.com/reel/ABC123/" }));
+    const li = window.postCard({ link: x.link }); view.replaceChildren(...li.childNodes);
+  };
+  look();
+  return el("div", { className: "row post" }, field("Instagram or YouTube link", x, "link", { eg: "https://www.instagram.com/reel/...", max: 300, after: () => { clearTimeout(wait); wait = setTimeout(look, 500); } }),
+    field("Views (optional)", x, "views", { eg: "316K views", max: 40 }), acts(s.posts, i, d), view);
+});
+async function shrink(file) {
+  const img = await createImageBitmap(file), k = Math.min(1, 480 / img.width, 240 / img.height);
+  const c = el("canvas", { width: Math.max(1, Math.round(img.width * k)), height: Math.max(1, Math.round(img.height * k)) });
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/png");
+}
+const brands = (s) => group("Brands", "Add only brands you have really worked with.", s.items, { name: "", logo: "" }, "Add a brand", (x, i, d) => {
+  const pic = el("div", { className: "logo" }), draw = () => pic.replaceChildren(x.logo ? el("img", { src: "/api/media?id=" + x.logo, alt: "" }) : "No logo yet");
+  const f = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true }), b = el("button", { type: "button", textContent: "Upload logo" });
+  b.onclick = () => f.click();
+  f.onchange = async () => {
+    if (!f.files[0]) return;
+    b.disabled = true; say("Uploading the logo…");
+    try { x.logo = (await call({ action: "logo", image: await shrink(f.files[0]) })).id; draw(); changed(); }
+    catch (e) { say(e.name === "InvalidStateError" ? "That file is not a picture we can read. Use PNG or JPG." : e.message, "bad"); if (e.status === 401) gate(e.message); }
+    b.disabled = false; f.value = "";
+  };
+  draw();
+  return el("div", { className: "row brand" }, pic, field("Brand name", x, "name", { max: 60 }), b, acts(s.items, i, d), f);
+});
+const talks = (s) => group("Sessions", "", s.items, { name: "", price: "", extra: "", text: "" }, "Add a session", (x, i, d) =>
+  el("div", { className: "row talk" }, field("Name", x, "name"), field("Price", x, "price"), field("Extra cost", x, "extra", { eg: "plus travel and stay" }), acts(s.items, i, d), field("Details", x, "text", { long: true, wide: true })));
+const PARTS = [["brands", "Brand collaborations", (s) => [brands(s)]], ["commercials", "Commercials", (s) => [field("Short line", s, "text"), prices(s), posts(s, "Example videos")]],
+  ["reels", "Instagram reels", (s) => [prices(s), posts(s, "Reels")]], ["carousels", "Instagram carousels and stories", (s) => [prices(s), posts(s, "Carousels")]], ["speaker", "Speaker sessions", (s) => [talks(s)]]];
+function draw(first) {
+  $("forms").replaceChildren(...(first ? [el("p", { className: "note", textContent: "These are dummy details to get you started. Replace them with your own, switch a section on, then save." })] : []), ...PARTS.map(([k, name, make]) => {
+    const s = C[k], i = el("input", { type: "checkbox", checked: s.show }), t = el("span", { textContent: s.show ? "Visitors can see this" : "Hidden from visitors" });
+    i.onchange = () => { s.show = i.checked; t.textContent = s.show ? "Visitors can see this" : "Hidden from visitors"; changed(); };
+    return el("section", { id: "p-" + k }, el("div", { className: "top" }, el("h2", { textContent: name }), el("label", { className: "sw" }, i, t)), field("Heading on the website", s, "title", { max: 100 }), ...make(s));
+  }));
+}
+// After a login runs out, unsaved work stays on the page behind the login box.
+function gate(why = "") { $("login").hidden = false; $("app").hidden = true; $("why").textContent = why; $("pw").focus(); }
+async function open() {
+  try {
+    if (!C) { const d = await call(); C = d.content; draw(d.first); }
+    $("login").hidden = true; $("app").hidden = false;
+  } catch (e) { gate(e.status === 401 ? "" : e.message); }
+}
+$("login").onsubmit = async (e) => {
+  e.preventDefault(); $("in").disabled = true; $("why").textContent = "";
+  try { await call({ action: "login", password: $("pw").value }); $("pw").value = ""; await open(); } catch (x) { $("why").textContent = x.message; }
+  $("in").disabled = false;
+};
+$("save").onclick = async () => {
+  $("save").disabled = true; say("Saving…");
+  try { await call({ action: "save", content: C }); dirty = false; say("Saved. Visitors will see it within about a minute.", "good"); }
+  catch (e) { say(e.message, "bad"); if (e.status === 401) gate(e.message); }
+  $("save").disabled = false;
+};
+$("out").onclick = async () => { if (dirty) { dirty = false; say("You have unsaved changes. Press Log out again to leave without saving.", "bad"); return; } await call({ action: "logout" }).catch(() => {}); C = null; $("forms").replaceChildren(); gate(); };
+$("site").onclick = () => window.open("/", "_blank", "noopener");
+addEventListener("beforeunload", (e) => { if (dirty) e.preventDefault(); });
+open();
+}
+</script>
+</body>
+</html>
