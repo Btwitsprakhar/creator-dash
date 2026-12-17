@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prakhar Pandey</title>
+<meta name="claude:search" content="Personal website and live media kit for an entrepreneur. Shows an introduction, Instagram numbers, audience breakdown, photos and ways to get in touch. Large mountain photo under a blue sky, with white and black sections.">
+<style>
+@font-face{font-family:Site;src:url(fonts/site.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--sky:#3f77ca;--deep:#17407f;--ink:#14171d;--soft:#4d5562;--grass:#eadfbf;--line:#d9dde4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.6 Site,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h2{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #14171d;outline-offset:3px}
+.band{padding:clamp(56px,8vw,112px) max(20px,calc((100vw - 1160px)/2))}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#000}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;isolation:isolate;color:#fff;overflow:hidden;min-height:min(820px,100svh);display:grid;
+ background:linear-gradient(#3f77ca,#457ed3 18%,#4d8add 38%,#5893e3 60%,#66a2e8 82%,#7db4ec)}
+.pic{position:absolute;z-index:-1;right:0;bottom:0;width:min(50vw,640px);height:100%;object-fit:cover;object-position:50% 68%;
+ -webkit-mask-image:linear-gradient(90deg,#0000,#000 30%);mask-image:linear-gradient(90deg,#0000,#000 30%)}
+.hero nav{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;gap:4px 26px;flex-wrap:wrap;padding:20px max(20px,calc((100vw - 1160px)/2))}
+.hero nav a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+.hero nav a:hover{text-decoration:underline}
+.say{position:relative;align-self:center;width:min(56vw,640px);margin-left:max(20px,calc((100vw - 1160px)/2));padding:96px 0 64px}
+.say h1{font-size:clamp(3.4rem,9vw,7.4rem);line-height:.92;letter-spacing:-.035em;font-weight:700}
+.say .role{font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:600;margin-top:22px}
+.say .intro{font-size:1.2rem;line-height:1.5;margin:8px 0 28px;max-width:30ch}
+@media(max-width:700px){.hero{min-height:0;display:block;aspect-ratio:591/1190;max-height:none}
+ .pic{width:100%;right:0;object-position:50% 100%;-webkit-mask:none;mask:none}
+ .say{position:static;width:auto;margin:0 20px;padding:78px 0 0}.say h1{font-size:17vw}.say .role{margin-top:12px}.say .intro{display:none}.say .btn{position:absolute;left:20px;bottom:24px}
+ .hero nav{gap:0 clamp(9px,3.4vw,18px);padding-top:10px}.hero nav a{font-size:15px}}
+</style>
+<header class="hero">
+  <img class="pic" src="photos/hero.jpg" alt="Standing by a railing, looking out over blue mountain ridges">
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#numbers">Numbers</a><a href="#tube">YouTube</a><a href="#audience">Audience</a><a href="#contact">Contact</a></nav>
+  <div class="say"><h1 data-t="name">Prakhar Pandey</h1><p class="role" data-t="role">Entrepreneur</p><p class="intro" data-t="intro"></p><a class="btn" href="#contact">Work with me</a></div>
+</header>
+<main>
+<style>
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,88px);align-items:center}
+.about img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block}
+.about p{margin-top:20px;font-size:1.15rem;max-width:52ch}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band about" id="about">
+  <img src="photos/night.jpg" alt="Leaning on a black car beside a road at night" loading="lazy">
+  <div><h2>I build it, then show it working</h2><div id="bio"></div></div>
+</section>
+<style>
+.nums{background:var(--deep);color:#fff}
+.nums dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,4vw,56px);margin:clamp(32px,5vw,56px) 0 28px}
+.nums dl>div{border-top:3px solid #fff;padding-top:16px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums dd{font-size:clamp(3rem,8.4vw,6.6rem);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.nums dt{margin-top:8px;font-size:1.05rem}.src{color:#cfe0fa}.watch{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.nums a:focus-visible{outline-color:#fff}#tube{margin-top:clamp(48px,7vw,88px)}
+.nums .quad{grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(16px,3vw,40px)}.quad dd{font-size:clamp(3rem,6vw,4.9rem)}
+@media(max-width:960px){.nums .quad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#deep{margin-top:clamp(36px,5vw,60px)}#deep h3{font-size:1.6rem;line-height:1.2}#deep dl{margin-top:24px}
+#tube dd{font-size:clamp(1.5rem,4.3vw,3.5rem)}
+@media(max-width:560px){.nums dl{grid-template-columns:minmax(0,1fr)}.nums .quad dd{font-size:clamp(2.3rem,12.5vw,3.6rem)}#tube dd{font-size:3.2rem}}
+#tube .quad dd{font-size:clamp(1.5rem,3.3vw,2.7rem)}@media(max-width:960px){#tube .quad dd{font-size:clamp(1.5rem,6.8vw,3rem)}}
+</style>
+<section class="band nums" id="numbers">
+  <h2>Instagram, as it stands today</h2>
+  <dl class="quad">
+    <div><dt>Followers</dt><dd id="followers">–</dd></div>
+    <div><dt>Engagement rate</dt><dd id="engagement">–</dd></div>
+    <div><dt>Views in the last 90 days</dt><dd id="views90">–</dd></div>
+    <div><dt id="lastlabel">Interactions in the last 90 days</dt><dd id="interactions90">–</dd></div>
+  </dl>
+  <p class="src" id="source" role="status"></p>
+  <p class="src" id="ernote"></p>
+  <div id="tube" hidden><h2 id="ytname">YouTube, as it stands today</h2><dl id="ytlist"><div><dt>Subscribers</dt><dd id="subs"></dd></div><div id="yterbox" hidden><dt>Engagement rate</dt><dd id="yter"></dd></div><div><dt>Lifetime views</dt><dd id="ytviews"></dd></div><div><dt>Videos</dt><dd id="ytcount"></dd></div></dl><p class="src" id="ytsource" role="status"></p><p class="src" id="yternote"></p><a class="watch" id="ytlink" target="_blank" rel="noopener">Open the channel on YouTube</a>
+  <div id="deep"><h3>The last 90 days on YouTube</h3><dl class="quad">
+    <div><dt>Views</dt><dd id="a-views">–</dd></div>
+    <div><dt>Minutes watched</dt><dd id="a-estimatedMinutesWatched">–</dd></div>
+    <div><dt>Average time watched</dt><dd id="a-averageViewDuration">–</dd></div>
+    <div><dt>Average part of a video watched</dt><dd id="a-averageViewPercentage">–</dd></div>
+    <div><dt>Likes</dt><dd id="a-likes">–</dd></div>
+    <div><dt>Comments</dt><dd id="a-comments">–</dd></div>
+    <div><dt>Shares</dt><dd id="a-shares">–</dd></div>
+    <div><dt>New subscribers</dt><dd id="a-subscribersGained">–</dd></div>
+  </dl><p class="src" id="deepsource" role="status"></p></div></div>
+</section>
+<style>
+.aud{background:var(--grass)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,5vw,64px);margin-top:clamp(28px,4vw,48px)}
+.cols h3{font-size:1.25rem;margin-bottom:14px}
+.cols li{margin-bottom:14px}.cols li span{display:flex;justify-content:space-between;gap:12px}
+.cols li b{font-variant-numeric:tabular-nums}
+.cols i{display:block;height:12px;margin-top:4px;background:#fff8;border-radius:2px}.cols i::before{content:"";display:block;height:100%;width:var(--w);min-width:2px;background:var(--deep);border-radius:2px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band aud" id="audience">
+  <h2 id="audhead">Who follows me</h2>
+  <div class="cols"><div><h3>Age</h3><ul id="age"></ul></div><div><h3>Country</h3><ul id="country"></ul></div><div><h3>Gender</h3><ul id="gender"></ul></div></div>
+</section>
+<style>.yaud{background:#d6e4f8}.yaud p{margin-top:28px;color:#33415a}.wait b{color:#5b6880}</style>
+<section class="band yaud" id="viewers" hidden>
+  <h2 id="viewhead">Who watches on YouTube</h2>
+  <div class="cols"><div><h3>Age</h3><ul id="y-age"></ul></div><div><h3>Gender</h3><ul id="y-gender"></ul></div><div><h3>Countries, by views</h3><ul id="y-country"></ul></div><div><h3>Cities, by views</h3><ul id="y-city"></ul></div><div><h3>How viewers find it, by views</h3><ul id="y-traffic"></ul></div><div><h3>Devices, by views</h3><ul id="y-device"></ul></div></div>
+  <p id="viewsource"></p>
+</section>
+<style>
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:32px;padding-bottom:12px}
+.strip li{flex:0 0 min(74vw,300px);scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:6px;background:var(--line)}
+.strip a{text-decoration:none;display:block}.strip a:hover .cap{text-decoration:underline}
+.strip b{display:block;font-size:1.35rem;margin-top:10px}.cap{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.strip small{font-size:15px;color:var(--soft)}
+.wide img{aspect-ratio:16/9}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.four img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:6px}
+@media(max-width:760px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="posts" hidden><h2>Latest posts</h2><ul class="strip" id="postlist" tabindex="0" aria-label="Latest posts"></ul></section>
+<section class="band" id="videos" hidden><h2>Latest videos</h2><ul class="strip wide" id="videolist" tabindex="0" aria-label="Latest videos"></ul></section>
+<section class="band" id="photos"><h2>Away from the laptop</h2>
+  <div class="four"><img src="photos/hills.jpg" alt="Leaning on a green railing in the hills" loading="lazy"><img src="photos/selfie.jpg" alt="Selfie in sunglasses with mountains behind" loading="lazy"><img src="photos/event.jpg" alt="In a printed kurta under a white floral arch" loading="lazy"><img src="photos/jacket.jpg" alt="In a colour-block jacket with hills behind" loading="lazy"></div>
+</section>
+<style>
+.ways{background:var(--sky);color:#fff}
+.ways ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,5vw,64px);margin-top:36px}
+.ways h3{font-size:1.5rem;line-height:1.2;margin-bottom:8px}
+.ways{background:#2a5ca8}
+.end{background:var(--ink);color:#fff}.end h2{max-width:16ch}.end p{margin:18px 0 28px;font-size:1.15rem;max-width:46ch}
+.end .go{display:flex;flex-wrap:wrap;gap:12px}.end .btn{background:#fff;color:var(--ink)}.end .btn:hover{background:var(--grass)}.end a:focus-visible{outline-color:#fff}
+footer{background:var(--ink);color:#b9c0cb;padding:0 max(20px,calc((100vw - 1160px)/2)) 32px}
+@media(max-width:760px){.ways ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ways" id="work"><h2>Three good reasons to write</h2>
+  <ul><li><h3>You're a creator</h3><p>Get a page like this one, with your own photos and numbers that update themselves.</p></li>
+  <li><h3>You're a brand</h3><p>Reach a young audience in India through a post, reel or story on my Instagram.</p></li>
+  <li><h3>You're building something</h3><p>Tell me what you're working on. I'm open to partnerships and new ideas.</p></li></ul>
+</section>
+<section class="band end" id="contact"><h2>Tell me what you have in mind</h2><p>Send a line about you and what you need.</p><div class="go" id="go"></div></section>
+</main>
+<footer><span data-t="name">Prakhar Pandey</span></footer>
+<script src="site.js"></script>
+<script>
+{
+const S = window.SITE, $ = (id) => document.getElementById(id), n = new Intl.NumberFormat("en-IN");
+const land = new Intl.DisplayNames(["en"], { type: "region" });
+let live = null;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+
+// Numbers count up from 0 when they come into view, and roll to the new value when a live number changes.
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window);
+const counters = new Map();
+function roll(e, c) {
+  const from = c.now, to = c.goal, start = performance.now(), time = from ? 900 : 1800;
+  const run = (c.run = (c.run || 0) + 1);
+  const step = (t) => {
+    if (run !== c.run) return; // a newer value has taken over
+    const p = Math.min(1, Math.max(0, (t - start) / time));
+    c.now = p < 1 ? Math.round((from + (to - from) * (1 - (1 - p) ** 3)) * c.steps) / c.steps : to;
+    e.textContent = c.text(c.now);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const seen = calm ? null : new IntersectionObserver((list) => {
+  for (const x of list) if (x.isIntersecting) {
+    seen.unobserve(x.target);
+    const c = counters.get(x.target);
+    c.seen = true; roll(x.target, c);
+  }
+}, { threshold: 0.6 });
+function setNumber(id, value, unit = "") {
+  const e = $(id), goal = Number(String(value).replace(/,/g, "")), c = counters.get(e);
+  const text = typeof unit === "function" ? unit : (v) => (unit ? v.toFixed(1) : n.format(v)) + unit;
+  if (calm || !Number.isFinite(goal)) { if (c) c.run = (c.run || 0) + 1; e.textContent = Number.isFinite(goal) ? text(goal) : value; return; }
+  if (!c) { counters.set(e, { now: 0, goal, text, steps: typeof unit === "string" && unit ? 10 : 1 }); e.textContent = text(goal); seen.observe(e); return; }
+  if (c.goal === goal) return;
+  c.goal = goal;
+  if (c.seen) roll(e, c); else e.textContent = text(goal);
+}
+
+document.title = S.name;
+document.querySelectorAll("[data-t]").forEach((e) => (e.textContent = S[e.dataset.t]));
+$("bio").replaceChildren(...S.about.map((t) => el("p", t)));
+
+function contact(username) {
+  const list = [];
+  if (username) list.push(["Message on Instagram", "https://www.instagram.com/" + encodeURIComponent(username) + "/"]);
+  if (S.whatsapp) list.push(["WhatsApp +" + S.whatsapp.replace(/^91(\d{5})(\d{5})$/, "91 $1 $2"), "https://wa.me/" + S.whatsapp]);
+  if (S.email) list.push([S.email, "mailto:" + S.email]);
+  $("go").replaceChildren(...list.map(([t, h]) => { const a = el("a", t, "btn"); a.href = h; if (h[0] === "h") { a.target = "_blank"; a.rel = "noopener"; } return a; }));
+}
+
+function bars(id, data, name) {
+  const rows = Object.entries(data).filter((r) => r[1] > 0);
+  if (id === "age") rows.sort((a, b) => a[0].localeCompare(b[0])); else rows.sort((a, b) => b[1] - a[1]);
+  $(id).replaceChildren(...rows.slice(0, id === "age" ? 7 : 5).map(([k, v]) => {
+    const li = el("li"), s = el("span"), i = el("i");
+    s.append(el("span", name(k)), el("b", v + "%"));
+    i.style.setProperty("--w", v + "%");
+    li.append(s, i); return li;
+  }));
+}
+const country = (c) => { try { return land.of(c); } catch { return c; } };
+
+// YouTube Analytics. Dashes hold the place until the channel owner connects.
+const clock = (v) => Math.floor(v / 60) + ":" + String(Math.round(v) % 60).padStart(2, "0");
+const title = (t) => t.toLowerCase().replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+const SOURCES = { YT_SEARCH: "YouTube search", RELATED_VIDEO: "Suggested videos", EXT_URL: "Other websites and apps", SUBSCRIBER: "Home and subscriptions",
+  YT_CHANNEL: "Channel page", PLAYLIST: "Playlists", YT_PLAYLIST_PAGE: "Playlist page", SHORTS: "Shorts feed", NOTIFICATION: "Notifications",
+  NO_LINK_OTHER: "Direct or unknown", NO_LINK_EMBEDDED: "Embedded players", YT_OTHER_PAGE: "Other YouTube pages", END_SCREEN: "End screens", ADVERTISING: "YouTube ads", SOUND_PAGE: "Sound pages", HASHTAGS: "Hashtag pages" };
+const DEVICES = { MOBILE: "Phone", DESKTOP: "Computer", TV: "TV", TABLET: "Tablet", GAME_CONSOLE: "Game console" };
+const LISTS = {
+  age: { blank: ["18 to 24", "25 to 34", "35 to 44"], share: true, name: (k) => k.replace("age", "").replace("65-", "65+").replace("-", " to ") },
+  gender: { blank: ["Men", "Women"], share: true, name: (k) => ({ male: "Men", female: "Women" })[k] || "Other" },
+  country: { blank: ["Top country", "Second", "Third"], name: country },
+  city: { blank: ["Top city", "Second", "Third"], name: (k) => k },
+  traffic: { blank: ["YouTube search", "Suggested videos", "Other websites and apps"], name: (k) => SOURCES[k] || title(k) },
+  device: { blank: ["Phone", "Computer", "TV"], name: (k) => DEVICES[k] || title(k) },
+};
+function lists(d) {
+  for (const [id, L] of Object.entries(LISTS)) {
+    let rows = d ? (d[id] || []).filter((r) => r[1] > 0) : [];
+    if (id === "city") rows = rows.filter((r) => /\p{L}/u.test(r[0]) && !/\d/.test(r[0])); // skip codes that are not names
+    const waiting = !d, box = $("y-" + id);
+    box.className = waiting ? "wait" : "";
+    if (d && !rows.length) { box.replaceChildren(el("li", "Not enough data yet")); continue; }
+    if (id !== "age") rows.sort((a, b) => b[1] - a[1]);
+    const most = Math.max(...rows.map((r) => r[1]));
+    box.replaceChildren(...(waiting ? L.blank.map((b) => [b, null]) : rows.slice(0, id === "age" ? 7 : 5)).map(([k, v]) => {
+      const li = el("li"), s = el("span"), i = el("i");
+      s.append(el("span", waiting ? k : L.name(k)), el("b", waiting ? "–" : L.share ? v + "%" : n.format(v)));
+      i.style.setProperty("--w", waiting ? "0%" : (L.share ? v : (v / most) * 100) + "%");
+      li.append(s, i); return li;
+    }));
+  }
+}
+async function analytics() {
+  try {
+    const d = await get("api/analytics");
+    if (!d.connected) return;
+    const how = { averageViewDuration: clock, averageViewPercentage: "%" };
+    for (const [k, v] of Object.entries(d.totals)) setNumber("a-" + k, v == null ? "–" : v, how[k]);
+    lists(d);
+    $("deepsource").textContent = "From YouTube Analytics, which runs about 2 to 3 days behind.";
+    $("viewsource").textContent = "Views from the last " + d.days + " days.";
+  } catch (e) { console.warn("YouTube Analytics:", e.message); } // keep what is on screen
+}
+function card(link, thumb, big, text, small) {
+  const li = el("li"), a = el("a"), img = el("img");
+  a.href = link; a.target = "_blank"; a.rel = "noopener";
+  img.alt = ""; img.loading = "lazy"; img.referrerPolicy = "no-referrer"; if (thumb) img.src = thumb;
+  a.append(img, el("b", big), el("span", text, "cap"));
+  if (small) a.append(el("small", small));
+  li.append(a); return li;
+}
+const ago = (t) => { const m = Math.max(0, Math.floor((Date.now() - new Date(t)) / 60000)); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.floor(m / 60) + " hr ago" : Math.floor(m / 1440) + " days ago"; };
+
+// Live numbers win. Anything Instagram doesn't send keeps the saved value.
+function show(d) {
+  const v = S.saved, pick = (k) => d?.[k] ?? v[k];
+  for (const k of ["followers", "views90"]) setNumber(k, pick(k));
+  setNumber("engagement", pick("engagement"), "%");
+  $("ernote").textContent = "Engagement rate is the average likes and comments on the latest " + pick("ratedPosts") + " posts, divided by followers.";
+  const life = S.instagramLifetimeViews;
+  $("lastlabel").textContent = life ? "Lifetime views" : "Interactions in the last 90 days";
+  setNumber("interactions90", life || pick("interactions90"));
+  const age = pick("age"), young = (age["18-24"] || 0) + (age["25-34"] || 0);
+  $("audhead").textContent = Math.round(young) + "% of my Instagram followers are 18 to 34";
+  bars("age", age, (k) => k.replace("-", " to "));
+  bars("country", pick("country"), country);
+  bars("gender", pick("gender"), (k) => ({ M: "Men", F: "Women" })[k] || k);
+  contact(d?.username || S.instagram);
+  const posts = d?.posts || [];
+  $("posts").hidden = !posts.length;
+  $("postlist").replaceChildren(...posts.map((p) => card(p.link, p.thumb,
+    p.views == null ? "Views not ready" : n.format(p.views) + " views", p.caption || (p.reel ? "Reel" : "Post"),
+    [[p.likes, "likes"], [p.comments, "comments"]].filter((x) => x[0] != null).map((x) => n.format(x[0]) + " " + x[1]).join(", "))));
+  stamp();
+}
+
+function stamp() {
+  const old = ["followers", "engagement", "views90", "interactions90", "age", "country", "gender"].some((k) => live && live[k] == null);
+  if (!live) { $("source").textContent = "From Instagram, " + S.saved.date + "."; return; }
+  $("source").textContent = "Live from Instagram, updated " + ago(live.updatedAt) + "." +
+    (old ? " Some figures are from " + S.saved.date + "." : "");
+}
+
+async function get(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "No answer from " + url);
+  return r.json();
+}
+async function load(retry) {
+  try {
+    const d = await get("api/instagram");
+    if (d.connected) {
+      live = d; show(d);
+      if (!retry && Date.now() - new Date(d.updatedAt) > 15.5 * 60000) setTimeout(() => load(true), 5000);
+    }
+  } catch (e) { console.warn("Instagram:", e.message); stamp(); } // keep what is on screen
+  try {
+    const y = await get("api/stats");
+    if (y.connected) {
+      $("tube").hidden = false;
+      $("ytname").textContent = y.name + " on YouTube";
+      setNumber("subs", y.subscribers == null ? "Hidden" : y.subscribers);
+      setNumber("ytviews", y.views); setNumber("ytcount", y.videoCount);
+      $("ytlink").href = "https://www.youtube.com/" + y.handle;
+      $("ytsource").textContent = "Live from YouTube, updated " + ago(y.updatedAt) + ".";
+      $("videos").hidden = !y.videos.length;
+      $("videolist").replaceChildren(...y.videos.map((v) => card("https://www.youtube.com/watch?v=" + encodeURIComponent(v.id), v.thumb,
+        v.views == null ? "Views hidden" : n.format(v.views) + " views", v.title,
+        [[v.likes, "likes"], [v.comments, "comments"]].filter((x) => x[0] != null).map((x) => n.format(x[0]) + " " + x[1]).join(", "))));
+    }
+  } catch (e) { console.warn("YouTube:", e.message); }
+}
+show(null);
+const Y = S.savedYouTube;
+if (S.youtubeEngagement != null) {
+  $("yterbox").hidden = false; $("ytlist").className = "quad";
+  setNumber("yter", S.youtubeEngagement, "%");
+  $("yternote").textContent = "Engagement rate is not from YouTube. I worked it out myself" + (S.youtubeEngagementDate ? " on " + S.youtubeEngagementDate : "") + ": likes and comments divided by views.";
+}
+if (Y) {
+  $("tube").hidden = false;
+  $("ytname").textContent = Y.name + " on YouTube";
+  setNumber("subs", Y.subscribers); setNumber("ytviews", Y.views); setNumber("ytcount", Y.videos);
+  $("ytsource").textContent = "From YouTube, " + Y.date + "." + (Y.note ? " " + Y.note : "");
+  $("ytlink").href = "https://www.youtube.com/" + Y.handle;
+}
+if (Y) {
+  $("viewers").hidden = false;
+  $("viewhead").textContent = "Who watches " + Y.name + " on YouTube";
+  lists(null);
+  $("deepsource").textContent = "These numbers will appear once YouTube Analytics is connected.";
+  $("viewsource").textContent = "These details will appear once YouTube Analytics is connected.";
+  analytics();
+  setInterval(analytics, 3600000);
+}
+load();
+setInterval(() => load(), 60000);
+}
+</script>
+</body>
+</html>
